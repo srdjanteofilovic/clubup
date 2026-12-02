@@ -1,4 +1,4 @@
-import CreateManagerRole from "@/app/_components/CreateManagerRole";
+import CreateManagerRole from "@/app/_components/registerFormComponents/CreateManagerRole";
 
 function Page() {
   return <CreateManagerRole />;

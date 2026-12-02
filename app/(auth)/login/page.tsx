@@ -1,4 +1,4 @@
-import LoginManager from "@/app/_components/LoginManager";
+import LoginManager from "@/app/_components/loginComponents/LoginManager";
 
 function page() {
   return <LoginManager />;

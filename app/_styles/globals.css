@@ -66,3 +66,91 @@ body {
   border-color: rgb(239 68 68);
   box-shadow: 0 0 0 4px rgb(239 68 68 / 0.1);
 }
+@keyframes modalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalContent {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop {
+  animation: modalBackdrop 200ms ease-out forwards;
+}
+
+.modal-content {
+  animation: modalContent 200ms ease-out forwards;
+}
+/* Calendar text */
+.date-picker {
+  color: #111827;
+}
+
+/* Month caption */
+.date-picker .rdp-caption_label {
+  color: #111827;
+  cursor: pointer !important;
+}
+
+/* Navigation buttons */
+.date-picker .rdp-button_previous,
+.date-picker .rdp-button_next {
+  color: #2196f3 !important;
+}
+
+/* Weekday labels */
+.date-picker .rdp-weekday {
+  color: #9ca3af !important;
+}
+
+/* Day buttons */
+.date-picker .rdp-day_button {
+  color: #374151 !important;
+}
+
+.date-picker .rdp-day_button:hover {
+  background-color: #42a4f5a1 !important;
+  color: white !important;
+}
+
+/* Selected date */
+.date-picker .rdp-selected .rdp-day_button {
+  background-color: #2196f3 !important;
+  color: white !important;
+  border: none !important;
+}
+
+.rdp-chevron {
+  fill: #42a4f5 !important;
+  cursor: pointer;
+}
+
+/* Today's date */
+.date-picker .rdp-today:not(.rdp-selected) .rdp-day_button {
+  color: #2196f3;
+  font-weight: 700;
+}
+
+/* Disabled dates */
+.date-picker .rdp-disabled .rdp-day_button {
+  color: #d1d5db;
+}
+
+/* Dropdowns */
+.date-picker .rdp-dropdown {
+  color: #111827;
+  background-color: white;
+  border-color: #d1d5db;
+}

@@ -1,4 +1,4 @@
-import Header from "../_components/Header";
+import Header from "../_components/landing/Header";
 
 export default function MarketingLayout({
   children,

@@ -1,12 +1,12 @@
 import Image from "next/image";
-import ScrollToTopButton from "../_components/ScrollToTopButton";
+import ScrollToTopButton from "../_components/landing/ScrollToTopButton";
 
 import bgLargeDevices from "@/public/hero_background_pc.png";
 import bgPhone from "@/public/hero_background_phone_v2.png";
 import aboutUsImg from "@/public/about_us_img2.png";
 import step1 from "@/public/step_1_img.png";
 
-import Button from "../_components/Button";
+import Button from "../_components/ui/Button";
 
 import {
   ArrowRight,
@@ -30,7 +30,7 @@ import {
   TvMinimalIcon,
 } from "lucide-react";
 
-import Accordion from "../_components/Accordion";
+import Accordion from "../_components/landing/Accordion";
 
 export default function Page() {
   const features = [
