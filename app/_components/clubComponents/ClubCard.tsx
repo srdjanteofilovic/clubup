@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import AvatarStack from "../landing/AvatarStack";
 import { useActionModal } from "@/app/_context/ActionModalContext";
-import { useState } from "react";
 import ActionsModal from "../ui/ActionsModal";
 import { useModal } from "@/app/_context/ModalContext";
 import CreateClubModal from "./CreateClubModal";
@@ -30,20 +29,15 @@ type ClubCardProps = {
 };
 
 function ClubCard({ club }: ClubCardProps) {
-  const { openModal, closeModal } = useModal();
+  const { openModal } = useModal();
 
   const { activeModalId, openActionModal, closeActionModal } = useActionModal();
-  const [isActionsOpen, setIsActionsOpen] = useState(false);
-
-  function handleOpenActions() {
-    setIsActionsOpen((prev) => !prev);
-  }
 
   return (
     <div className="w-full min-w-0 rounded-xl bg-white p-4 shadow-xl/10">
       {/* Club header */}
-      <div className="flex justify-between">
-        <div className="flex items-center gap-4">
+      <div className="flex min-w-0 justify-between gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-primary-50 p-2">
             <Image
               src={logo}
@@ -53,7 +47,7 @@ function ClubCard({ club }: ClubCardProps) {
           </div>
 
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-lg font-bold text-gray-900">
+            <h2 className="line-clamp-2 wrap-break-word text-lg font-bold text-gray-900">
               TKD {club.name}
             </h2>
 
@@ -69,11 +63,8 @@ function ClubCard({ club }: ClubCardProps) {
 
         <div className="relative">
           <button
-            onClick={() =>
-              activeModalId === club.id
-                ? closeActionModal()
-                : openActionModal(club.id)
-            }
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={() => openActionModal(club.id)}
           >
             <LucideEdit
               width={22}

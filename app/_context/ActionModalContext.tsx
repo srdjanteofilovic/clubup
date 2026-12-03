@@ -21,9 +21,8 @@ export function ActionModalProvider({ children }: { children: ReactNode }) {
   const [activeModalId, setActiveModalId] = useState<number | null>(null);
 
   const openActionModal = useCallback((id: number) => {
-    setActiveModalId(id);
+    setActiveModalId((currentId) => (currentId === id ? null : id));
   }, []);
-
   const closeActionModal = useCallback(() => {
     setActiveModalId(null);
   }, []);

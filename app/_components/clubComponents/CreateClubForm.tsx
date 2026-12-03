@@ -1,21 +1,44 @@
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleAlert } from "lucide-react";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
 import Form from "../ui/Form";
 import FormRow from "../ui/FormRow";
 import InputField from "../ui/InputField";
-import { CreateClubFormData, CreateClubFormSchema } from "@/app/schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { CircleAlert } from "lucide-react";
+
 import { useModal } from "@/app/_context/ModalContext";
-import { useEffect } from "react";
+import { CreateClubFormData, CreateClubFormSchema } from "@/app/schema";
+import { toast } from "sonner";
 
 type CreateClubFormProps = {
-  club: CreateClubFormData;
+  clubToEdit?: {
+    id: number;
+    name: string;
+    city: string;
+    address: string;
+    email: string;
+  };
 };
 
-function CreateClubForm({ club }: CreateClubFormProps) {
+function CreateClubForm({ clubToEdit }: CreateClubFormProps) {
   const router = useRouter();
   const { closeModal, openModal, setDirty } = useModal();
+
+  const editId = clubToEdit?.id;
+
+  const editValues = {
+    clubName: clubToEdit?.name ?? "",
+    city: clubToEdit?.city ?? "",
+    address: clubToEdit?.address ?? "",
+    clubEmail: clubToEdit?.email ?? "",
+  };
+
+  const isEditSession = Boolean(editId);
+
+  console.log(clubToEdit);
 
   const {
     register,
@@ -24,12 +47,7 @@ function CreateClubForm({ club }: CreateClubFormProps) {
     formState: { errors, isDirty },
   } = useForm<CreateClubFormData>({
     resolver: zodResolver(CreateClubFormSchema),
-    defaultValues: {
-      clubName: "",
-      city: "",
-      clubEmail: "",
-      address: "",
-    },
+    defaultValues: editValues,
   });
 
   useEffect(() => {
@@ -38,11 +56,11 @@ function CreateClubForm({ club }: CreateClubFormProps) {
 
   async function onSubmit(data: CreateClubFormData) {
     const response = await fetch("/api/clubs", {
-      method: "POST",
+      method: isEditSession ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify(isEditSession ? { ...data, id: editId } : data),
     });
 
     const result = await response.json();
@@ -56,14 +74,21 @@ function CreateClubForm({ club }: CreateClubFormProps) {
     }
 
     if (!response.ok) {
-      setError("root.serverError", {
-        type: String(response.status),
-        message: result.error || "Došlo je do greške.",
-      });
-      return;
+      if (response.status === 409) {
+        toast.error(result.error);
+        return;
+      }
     }
 
-    closeModal();
+    if (response.ok) {
+      toast.success(
+        isEditSession ? "Klub uspješno izmijenjen" : "Klub uspješno dodan",
+      );
+
+      closeModal(true);
+      router.refresh();
+    }
+    closeModal(true);
     router.refresh();
   }
 
@@ -122,7 +147,7 @@ function CreateClubForm({ club }: CreateClubFormProps) {
           disabled:bg-primary-300 disabled:cursor-not-allowed
           "
         >
-          Dodaj klub +
+          {isEditSession ? "Sačuvaj promjene" : "Dodaj klub +"}
         </button>
       </div>
     </Form>

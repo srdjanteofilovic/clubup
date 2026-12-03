@@ -7,10 +7,16 @@ import CreateClubForm from "./CreateClubForm";
 import { CreateClubFormData } from "@/app/schema";
 
 type CreateClubModalProps = {
-  club: CreateClubFormData;
+  clubToEdit?: {
+    id: number;
+    name: string;
+    city: string;
+    address: string;
+    email: string;
+  };
 };
 
-function CreateClubModal({ club }: CreateClubModalProps) {
+function CreateClubModal({ clubToEdit }: CreateClubModalProps) {
   const { closeModal } = useModal();
 
   return (
@@ -19,7 +25,7 @@ function CreateClubModal({ club }: CreateClubModalProps) {
       description="Unesite podatke o novom klubu."
       onClose={closeModal}
     >
-      <CreateClubForm clubToEdit={club} />
+      <CreateClubForm clubToEdit={clubToEdit} />
     </Modal>
   );
 }
